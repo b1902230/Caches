@@ -19,12 +19,20 @@ module cache(input [7:0] adr, input [7:0] din, input ena, input clk, input op, o
         if (ena) begin
             case (op)
                 1'b0: begin
-
+                    if (valids[index]) begin
+                        if (tags[index] == tag) begin
+                            miss <= 0;
+                            dout <= datas[index];
+                        end
+                    end
+                    else begin
+                        valids[index] <= 1;
+                        tags[index] <= tag;
+                        // Set datas[index] to memory data
+                    end
                 end
                 1'b1: begin
-                    if (valids[index]) begin
-                        datas[index] <= din;
-                    end
+
                 end
                 default;
             endcase

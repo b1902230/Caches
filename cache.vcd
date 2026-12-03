@@ -1,5 +1,5 @@
 $date
-	Thu Dec  3 22:07:01 2026
+	Thu Dec  3 22:32:29 2026
 $end
 $version
 	Icarus Verilog
@@ -39,7 +39,7 @@ bx ,
 b0 )
 b0 (
 0'
-0&
+1&
 b0 %
 0$
 b0 #
@@ -51,6 +51,7 @@ $end
 #4
 0$
 #6
+0!
 1$
 #8
 0$

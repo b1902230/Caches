@@ -39,10 +39,15 @@ module cache_tb;
     initial begin
         adr = 0;
         din = 0;
-        ena = 0;
+        ena = 1;
         op = 0;
 
         #2;
+
+         adr = 0;
+        din = 0;
+        ena = 1;
+        op = 0;
     end
 
 endmodule

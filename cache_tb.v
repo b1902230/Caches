@@ -9,7 +9,7 @@ module cache_tb;
     );
 
     initial begin
-        $dumpfile("C:/Users/B/Documents/verilog/cache/direct-mapped/cache.vcd");
+        $dumpfile("");
         $dumpvars(0, cache_tb);
     end
 

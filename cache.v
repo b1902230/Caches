@@ -3,7 +3,7 @@
     The port op is for recieving a signal that represents 0 (read), 1 (write)
 */
 
-module cache(input [7:0] adr, input [7:0] din, input ena, input clk, input op, output reg [7:0] dout, output reg miss);
+module cache(input [7:0] adr, input [7:0] din, input ena, input clk, input op, output reg [7:0] dout, output reg [7:0] memadr, output reg miss, output reg memr);
 
     reg valids [31:0];
     reg [4:0] tags [31:0];
@@ -24,11 +24,16 @@ module cache(input [7:0] adr, input [7:0] din, input ena, input clk, input op, o
                             miss <= 0;
                             dout <= datas[index];
                         end
+                        else begin
+                            miss <= 1;
+                            memadr <= adr;
+                            memr <= 1;
+                        end
                     end
                     else begin
-                        valids[index] <= 1;
-                        tags[index] <= tag;
-                        // Set datas[index] to memory data
+                        miss <= 1;
+                        memadr <= adr;
+                        memr <= 1;
                     end
                 end
                 1'b1: begin

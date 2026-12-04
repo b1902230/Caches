@@ -8,7 +8,10 @@ module cache_tb;
     reg op;
 
     wire [7:0] dout;
+    wire [7:0] memadr;
+
     wire miss;
+    wire memr;
 
     cache c(
         .adr(adr),
@@ -17,7 +20,9 @@ module cache_tb;
         .clk(clk),
         .op(op),
         .dout(dout),
-        .miss(miss)
+        .miss(miss),
+        .memadr(memadr),
+        .memr(memr)
     );
 
     initial begin
@@ -44,7 +49,7 @@ module cache_tb;
 
         #2;
 
-         adr = 0;
+        adr = 0;
         din = 0;
         ena = 1;
         op = 0;

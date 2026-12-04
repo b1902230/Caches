@@ -1,37 +1,20 @@
 module cache_tb;
 
-    reg [7:0] adr;
-    reg [7:0] din;
-
-    reg ena;
     reg clk;
-    reg op;
-
-    wire [7:0] dout;
-    wire [7:0] memadr;
-
-    wire miss;
-    wire memr;
+    reg rst;
 
     cache c(
-        .adr(adr),
-        .din(din),
-        .ena(ena),
         .clk(clk),
-        .op(op),
-        .dout(dout),
-        .miss(miss),
-        .memadr(memadr),
-        .memr(memr)
+        .rst(rst)
     );
 
     initial begin
-        $dumpfile("");
+        $dumpfile("C:/Users/B/Documents/verilog/cache/direct-mapped/cache.vcd");
         $dumpvars(0, cache_tb);
     end
 
     initial begin
-        #20
+        #10;
         $finish;
     end
 
@@ -41,18 +24,12 @@ module cache_tb;
 
     always #2 clk = !clk;
 
+    // $random, repeat
+
     initial begin
-        adr = 0;
-        din = 0;
-        ena = 1;
-        op = 0;
-
-        #2;
-
-        adr = 0;
-        din = 0;
-        ena = 1;
-        op = 0;
+        repeat (2) begin
+            rst = $urandom;
+        end
     end
 
 endmodule

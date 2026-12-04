@@ -1,5 +1,5 @@
 $date
-	Fri Dec  4 09:47:35 2026
+	Fri Dec  4 20:49:14 2026
 $end
 $version
 	Icarus Verilog
@@ -8,27 +8,12 @@ $timescale
 	1s
 $end
 $scope module cache_tb $end
-$var wire 1 ! miss $end
-$var wire 1 " memr $end
-$var wire 8 # memadr [7:0] $end
-$var wire 8 $ dout [7:0] $end
-$var reg 8 % adr [7:0] $end
-$var reg 1 & clk $end
-$var reg 8 ' din [7:0] $end
-$var reg 1 ( ena $end
-$var reg 1 ) op $end
+$var reg 1 ! clk $end
+$var reg 1 " rst $end
 $scope module c $end
-$var wire 8 * adr [7:0] $end
-$var wire 1 & clk $end
-$var wire 8 + din [7:0] $end
-$var wire 1 ( ena $end
-$var wire 1 ) op $end
-$var wire 1 , tag $end
-$var wire 1 - index $end
-$var reg 8 . dout [7:0] $end
-$var reg 8 / memadr [7:0] $end
-$var reg 1 " memr $end
-$var reg 1 ! miss $end
+$var wire 1 ! clk $end
+$var wire 1 " rst $end
+$var integer 32 # i [31:0] $end
 $upscope $end
 $upscope $end
 $enddefinitions $end
@@ -37,43 +22,20 @@ $dumpall
 $end
 #0
 $dumpvars
-bx /
-bx .
-0-
-0,
-b0 +
-b0 *
-0)
-1(
-b0 '
-0&
-b0 %
-bx $
-bx #
-x"
-x!
+b100000 #
+1"
+0!
 $end
 #2
-1"
-b0 #
-b0 /
+b100000 #
 1!
-1&
 #4
-0&
+0!
 #6
-1&
+b100000 #
+1!
 #8
-0&
+0!
 #10
-1&
-#12
-0&
-#14
-1&
-#16
-0&
-#18
-1&
-#20
-0&
+b100000 #
+1!

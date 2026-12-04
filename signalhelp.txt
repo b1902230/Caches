@@ -1,0 +1,27 @@
+
+| Signal | Direction | Purpose |
+| --- | --- | --- |
+| `clk` | Input | Clock signal |
+| `reset` | Input | Resets cache control and valid bits |
+| `cpu_address` | Input | Memory address requested by the CPU |
+| `cpu_read` | Input | Indicates a read request |
+| `cpu_write` | Input | Indicates a write request |
+| `cpu_write_data` | Input | Data supplied by the CPU for writing |
+| `cpu_read_data` | Output | Data returned to the CPU |
+| `cpu_ready` | Output | Indicates that the cache operation has completed |
+| `cache_hit` | Output | Indicates whether the requested block is in the cache |
+| `cache_miss` | Output | Indicates whether the requested block is absent |
+
+## 2. Main memory interface
+
+These signals connect the cache to main memory.
+
+| Signal | Direction | Purpose |
+| --- | --- | --- |
+| `mem_address` | Output | Address sent to main memory |
+| `mem_read` | Output | Requests a memory read |
+| `mem_write` | Output | Requests a memory write |
+| `mem_write_data` | Output | Data sent to memory |
+| `mem_read_data` | Input | Data received from memory |
+| `mem_ready` | Input | Indicates memory operation completion |
+

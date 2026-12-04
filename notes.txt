@@ -1,11 +1,15 @@
-Direct mapped cache:
+--- Direct mapped cache ---
 Signal list:
 adr -> Address obtained from the CPU to access a specific cache line
 din -> Data to store at a cache line indictaed by adr
-memr -> A cache miss has occured, inform memory we need to read from it
+memread -> A cache miss has occured, inform memory we need to read from it
 ena -> Allow cache reading or writing
 clk -> Clock
 op -> Zero for loads. One for stores
 dout -> Data to leave the cache in the event of a hit.
 memadr -> A cache miss has occured, memory should use this address
 miss -> Zero for hit, one for miss.
+memready -> The memory transcation is complete, it has retrieved the data we need after a cache miss has occured
+
+// Verify tag and index
+//

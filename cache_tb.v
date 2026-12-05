@@ -2,10 +2,19 @@ module cache_tb;
 
     reg clk;
     reg rst;
+    reg [7:0] address;
+
+    wire hit;
+    wire miss;
+    wire [7:0] dataout;
 
     cache c(
         .clk(clk),
-        .rst(rst)
+        .rst(rst),
+        .address(address),
+        .hit(hit),
+        .miss(miss),
+        .dataout(dataout)
     );
 
     initial begin
@@ -22,13 +31,15 @@ module cache_tb;
         clk = 0;
     end
 
-    always #2 clk = !clk;
+    always #1 clk = !clk;
 
     // $random, repeat
 
     initial begin
-        repeat (2) begin
-            rst = $urandom;
+      repeat (2) begin
+            rst = $urandom_range(0,1);
+            address = $random;
+            #1;
         end
     end
 

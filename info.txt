@@ -1,0 +1,18 @@
+My cache stimulator assumes that the memory signals are being asserted correctly.
+
+TEST 1:
+        rst = 1;
+        cpu_address = 8'hc3;
+        mem_datain = {8{1'b0}};
+        mem_ready = 0;
+Test 1 passed. All output signals are invalid as reset will take precedence.
+
+TEST 2:
+    rst = 0;
+Test 2 passed. Since the cache line in question was invalid, the cache miss and hit signals were sent out, and the cpu address was passed to memory.
+
+TEST 3:
+        cpu_address = 8'hc3;
+        mem_datain = {8{1'b0}};
+        mem_ready = 1;
+Test 3 passed. Memory ready is asserted on the negative edge on the clock. As a result, the memory read signal becomes low a second later alongside the cache miss signal. Since the same variables are at play, the cache hit signal becomes high later down the line.

@@ -1,14 +1,12 @@
-/*
-    The cache will be an eight of the size of memory. The imaginary memory will hold 2^8 memory blocks.
-    The port op is for recieving a signal that represents 0 (read), 1 (write)
-*/
-
 module cache(
     input clk,
     input rst,
 
+    input op, // 0 store. 1 load.
+
     input [7:0] cpu_address,
 
+    input [7:0] cache_datain;
     output reg cache_hit,
     output reg cache_miss,
     output reg [7:0] cache_dataout,
@@ -20,6 +18,7 @@ module cache(
     output reg [7:0] mem_address
 );
 
+    reg cdirty [31:0];
     reg cvalid [31:0];
     reg [2:0] ctag [31:0];
     reg [7:0] cdata [31:0];
@@ -32,7 +31,7 @@ module cache(
     assign index = cpu_address[7:3];
     assign tag = cpu_address[2:0];
 
-    always @(posedge clk or posedge rst) begin
+    always @(posedge rst) begin
         if (rst) begin
             for (i = 0; i < 32; i = i + 1) begin
                 cvalid[i] <= 0;
@@ -40,33 +39,46 @@ module cache(
                 cdata[i] <= 0;
             end
         end
-        else begin
-            if (cvalid[index] == 1) begin
-                if (ctag[index] == tag) begin
-                    cache_hit <= 1;
-                    cache_miss <= 0;
-                    cache_dataout <= cdata[index];
-                end
-            end
-            else begin
-                if (mem_ready) begin
-                    mem_read <= 0;
-                    mem_address <= {8{1'bx}};
+    end
 
-                    cache_hit <= 0;
-                    cache_miss <= 0;
-
-                    cvalid[index] <= 1;
-                    ctag[index] <= tag;
-                    cdata[index] <= mem_datain;
+    always @(posedge clk) begin
+        if (op) begin
+            if (!rst) begin
+                if (cvalid[index] == 1) begin
+                    if (ctag[index] == tag) begin
+                        cache_hit <= 1;
+                        cache_miss <= 0;
+                        cache_dataout <= cdata[index];
+                    end
                 end
                 else begin
-                    mem_read <= 1;
-                    mem_address <= cpu_address;
+                    if (mem_ready) begin
+                        mem_read <= 0;
+                        mem_address <= {8{1'bx}};
 
-                    cache_hit <= 0;
-                    cache_miss <= 1;
+                        cache_hit <= 0;
+                        cache_miss <= 0;
+
+                        cdirty[index] <= 0;
+                        cvalid[index] <= 1;
+                        ctag[index] <= tag;
+                        cdata[index] <= mem_datain;
+                    end
+                    else begin
+                        mem_read <= 1;
+                        mem_address <= cpu_address;
+
+                        cache_hit <= 0;
+                        cache_miss <= 1;
+                    end
                 end
+            end
+        end
+    end
+
+    always @(posedge clk) begin
+        if (!op) begin
+            if (!rst) begin
             end
         end
     end

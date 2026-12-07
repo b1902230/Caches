@@ -6,10 +6,18 @@
 module cache(
     input clk,
     input rst,
-    input [7:0] address,
-    output reg hit,
-    output reg miss,
-    output reg [7:0] dataout
+
+    input [7:0] cpu_address,
+
+    output reg cache_hit,
+    output reg cache_miss,
+    output reg [7:0] cache_dataout,
+
+    input [7:0] mem_datain,
+    input mem_ready,
+    output reg mem_write,
+    output reg mem_read,
+    output reg [7:0] mem_address
 );
 
     reg cvalid [31:0];
@@ -21,8 +29,8 @@ module cache(
     wire [7:3] index;
     wire [2:0] tag;
 
-    assign index = address[7:3];
-    assign tag = address[2:0];
+    assign index = cpu_address[7:3];
+    assign tag = cpu_address[2:0];
 
     always @(posedge clk or posedge rst) begin
         if (rst) begin
@@ -35,9 +43,29 @@ module cache(
         else begin
             if (cvalid[index] == 1) begin
                 if (ctag[index] == tag) begin
-                    hit <= 1;
-                    miss <= 0;
-                    dataout <= cdata[index];
+                    cache_hit <= 1;
+                    cache_miss <= 0;
+                    cache_dataout <= cdata[index];
+                end
+            end
+            else begin
+                if (mem_ready) begin
+                    mem_read <= 0;
+                    mem_address <= {8{1'bx}};
+
+                    cache_hit <= 0;
+                    cache_miss <= 0;
+
+                    cvalid[index] <= 1;
+                    ctag[index] <= tag;
+                    cdata[index] <= mem_datain;
+                end
+                else begin
+                    mem_read <= 1;
+                    mem_address <= cpu_address;
+
+                    cache_hit <= 0;
+                    cache_miss <= 1;
                 end
             end
         end

@@ -25,3 +25,182 @@ These signals connect the cache to main memory.
 | `mem_read_data` | Input | Data received from memory |
 | `mem_ready` | Input | Indicates memory operation completion |
 
+
+
+// Reset
+rst = 1;
+mem_ready = 0;
+mem_datain = 8'h00;
+cpu_address = 8'h10;
+#1;
+
+// Release reset
+rst = 0;
+#1;
+
+// Access address that is not cached
+cpu_address = 8'h10;
+#1;
+
+// Expected:
+// cache_hit  = 0
+// cache_miss = 1
+// mem_read   = 1
+
+// Memory is still not ready
+mem_ready = 0;
+#5;
+
+// Expected:
+// Cache continues waiting
+// No valid cache data should be returned yet
+
+// Memory becomes ready
+mem_datain = 8'hAB;
+mem_ready = 1;
+#1;
+
+// Expected:
+// Memory data is received
+// Cache stores 8'hAB at address 8'h10
+// Cache resolves the miss
+
+
+
+rst = 1;
+mem_ready = 0;
+mem_datain = 8'h00;
+cpu_address = 8'h20;
+#1;
+
+rst = 0;
+#1;
+
+// Request data
+cpu_address = 8'h20;
+#1;
+
+// Memory takes several cycles
+mem_ready = 0;
+#10;
+
+// Return data
+mem_datain = 8'h55;
+mem_ready = 1;
+#1;
+
+// Expected:
+// Cache receives 8'h55
+// Cache stores data at address 8'h20
+// cache_hit should eventually become 1
+// cache_miss should eventually become 0
+
+
+rst = 1;
+mem_ready = 0;
+mem_datain = 8'h00;
+cpu_address = 8'h30;
+#1;
+
+rst = 0;
+#1;
+
+// First access: cache miss
+cpu_address = 8'h30;
+#1;
+
+// Memory returns data
+mem_datain = 8'hCD;
+mem_ready = 1;
+#1;
+
+// Allow cache to store data
+mem_ready = 0;
+#2;
+
+// Access the same address again
+cpu_address = 8'h30;
+#1;
+
+// Expected:
+// cache_hit  = 1
+// cache_miss = 0
+// cache_dataout = 8'hCD
+// mem_read = 0
+
+
+rst = 1;
+mem_ready = 0;
+mem_datain = 8'h00;
+cpu_address = 8'h40;
+#1;
+
+rst = 0;
+#1;
+
+// First cache miss
+cpu_address = 8'h40;
+mem_ready = 0;
+#1;
+
+mem_datain = 8'h11;
+mem_ready = 1;
+#1;
+
+mem_ready = 0;
+#2;
+
+// Second cache miss
+cpu_address = 8'h50;
+#1;
+
+mem_ready = 0;
+#1;
+
+mem_datain = 8'h22;
+mem_ready = 1;
+#1;
+
+mem_ready = 0;
+#2;
+
+// Expected:
+// Address 8'h40 contains 8'h11
+// Address 8'h50 contains 8'h22
+
+
+rst = 1;
+mem_ready = 0;
+mem_datain = 8'h00;
+cpu_address = 8'h60;
+#1;
+
+rst = 0;
+#1;
+
+// First miss
+cpu_address = 8'h60;
+mem_ready = 0;
+#1;
+
+mem_datain = 8'hAA;
+mem_ready = 1;
+#1;
+
+mem_ready = 0;
+#2;
+
+// Second miss
+cpu_address = 8'h70;
+#1;
+
+mem_ready = 0;
+#1;
+
+mem_datain = 8'hBB;
+mem_ready = 1;
+#1;
+
+// Expected:
+// Address 8'h60 contains 8'hAA
+// Address 8'h70 contains 8'hBB

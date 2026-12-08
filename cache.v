@@ -6,7 +6,7 @@ module cache(
 
     input [7:0] cpu_address,
 
-    input [7:0] cache_datain;
+    input [7:0] cache_datain,
     output reg cache_hit,
     output reg cache_miss,
     output reg [7:0] cache_dataout,
@@ -15,7 +15,8 @@ module cache(
     input mem_ready,
     output reg mem_write,
     output reg mem_read,
-    output reg [7:0] mem_address
+    output reg [7:0] mem_address,
+    output reg [7:0] mem_dataout
 );
 
     reg cdirty [31:0];
@@ -79,6 +80,31 @@ module cache(
     always @(posedge clk) begin
         if (!op) begin
             if (!rst) begin
+                if (cvalid[index] == 1) begin
+                    if (ctag[index] == tag) begin
+                        cdirty[index] <= 1;
+                        mem_write <= 0;
+                        cdata[index] <= cache_datain;
+                    end
+                    else begin
+                        if (cdirty[index] == 1) begin
+                            cache_hit <= 0;
+                            cache_miss <= 1;
+                            mem_write <= 1;
+                            mem_dataout = cdata[index];
+                            cdata[index] = cache_datain;
+                        end
+                        else begin
+                            cdata[index] <= cache_datain;
+                        end
+                    end
+                end
+                else begin
+                    cache_hit <= 0;
+                    cache_miss <= 1;
+                    mem_write <= 1;
+                    mem_dataout <= cache_datain;
+                end
             end
         end
     end

@@ -17,6 +17,7 @@ module cache_tb;
     wire mem_write;
     wire mem_read;
     wire [7:0] mem_address;
+    wire [7:0] mem_dataout;
 
     cache c(
         .clk(clk),
@@ -31,7 +32,8 @@ module cache_tb;
         .mem_ready(mem_ready),
         .mem_write(mem_write),
         .mem_read(mem_read),
-        .mem_address(mem_address)
+        .mem_address(mem_address),
+        .mem_dataout(mem_dataout)
     );
 
     initial begin
@@ -46,6 +48,21 @@ module cache_tb;
     always #1 clk = !clk;
 
     initial begin
+        rst = 1;
+        op = 0;
+        cpu_address = 8'h00;
+        cache_datain = 8'hae;
+
+        #1;
+
+        rst = 0;
+
+        #1;
+
+        op = 1;
+
+        #1;
+
         $finish;
     end
 

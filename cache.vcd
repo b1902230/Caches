@@ -1,5 +1,5 @@
 $date
-	Mon Dec  7 19:58:46 2026
+	Tue Dec  8 20:02:49 2026
 $end
 $version
 	Icarus Verilog
@@ -10,15 +10,18 @@ $end
 $scope module cache_tb $end
 $var wire 1 ! mem_write $end
 $var wire 1 " mem_read $end
-$var wire 8 # mem_address [7:0] $end
-$var wire 1 $ cache_miss $end
-$var wire 1 % cache_hit $end
-$var wire 8 & cache_dataout [7:0] $end
-$var reg 1 ' clk $end
-$var reg 8 ( cpu_address [7:0] $end
-$var reg 8 ) mem_datain [7:0] $end
-$var reg 1 * mem_ready $end
-$var reg 1 + rst $end
+$var wire 8 # mem_dataout [7:0] $end
+$var wire 8 $ mem_address [7:0] $end
+$var wire 1 % cache_miss $end
+$var wire 1 & cache_hit $end
+$var wire 8 ' cache_dataout [7:0] $end
+$var reg 8 ( cache_datain [7:0] $end
+$var reg 1 ) clk $end
+$var reg 8 * cpu_address [7:0] $end
+$var reg 8 + mem_datain [7:0] $end
+$var reg 1 , mem_ready $end
+$var reg 1 - op $end
+$var reg 1 . rst $end
 $upscope $end
 $enddefinitions $end
 $comment Show the parameter values. $end
@@ -26,41 +29,32 @@ $dumpall
 $end
 #0
 $dumpvars
-1+
-0*
-b11111111 )
-b11111111 (
-0'
-bx &
+1.
+0-
+x,
+bx +
+b0 *
+0)
+b10101110 (
+bx '
+x&
 x%
-x$
+bx $
 bx #
 x"
 x!
 $end
 #1
-1$
-0%
-b11111111 #
-1"
-0+
-1'
+b10101110 #
+1!
+1%
+0&
+0.
+1)
 #2
-0'
+1-
+0)
 #3
-1'
-#4
-0'
-#5
-1'
-#6
-0'
-1*
-b0 )
-#7
-0$
-bx #
-0"
-1'
-#8
-0'
+b0 $
+1"
+1)
